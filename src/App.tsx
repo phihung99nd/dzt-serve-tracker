@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { translations } from './i18n';
 import { useMatchStore } from './store/matchStore';
 import { Header } from './components/Header';
 import { SetupScreen } from './components/SetupScreen';
@@ -8,11 +9,16 @@ import './App.css';
 function App() {
   const phase = useMatchStore((s) => s.phase);
   const darkMode = useMatchStore((s) => s.darkMode);
+  const language = useMatchStore((s) => s.language);
 
-  // Apply dark mode to document
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = `🏸 ${translations[language].app.title}`;
+  }, [language]);
 
   return (
     <div className="app">

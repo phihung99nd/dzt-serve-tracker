@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { DEFAULT_LANGUAGE, type Language } from '../i18n/types';
 import type { MatchPhase, MatchSetup, MatchStateWithHistory } from '../types';
 import { createInitialState, scorePoint, undoLastRally } from '../engine/serviceEngine';
 
@@ -7,6 +8,7 @@ interface MatchStore {
   phase: MatchPhase;
   matchState: MatchStateWithHistory | null;
   darkMode: boolean;
+  language: Language;
 
   startMatch: (setup: MatchSetup) => void;
   scorePointForTeam: (team: 'A' | 'B') => void;
@@ -14,6 +16,7 @@ interface MatchStore {
   resetMatch: () => void;
   newMatch: () => void;
   toggleDarkMode: () => void;
+  setLanguage: (language: Language) => void;
 }
 
 export const useMatchStore = create<MatchStore>()(
@@ -22,6 +25,7 @@ export const useMatchStore = create<MatchStore>()(
       phase: 'setup',
       matchState: null,
       darkMode: window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
+      language: DEFAULT_LANGUAGE,
 
       startMatch: (setup: MatchSetup) => {
         const initialState = createInitialState(setup);
@@ -68,6 +72,10 @@ export const useMatchStore = create<MatchStore>()(
       toggleDarkMode: () => {
         set({ darkMode: !get().darkMode });
       },
+
+      setLanguage: (language: Language) => {
+        set({ language });
+      },
     }),
     {
       name: 'dzt-serve-tracker',
@@ -75,6 +83,7 @@ export const useMatchStore = create<MatchStore>()(
         phase: state.phase,
         matchState: state.matchState,
         darkMode: state.darkMode,
+        language: state.language,
       }),
     }
   )

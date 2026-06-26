@@ -1,3 +1,4 @@
+import { useTranslation } from '../i18n';
 import type { MatchStateWithHistory } from '../types';
 import { getServerSide } from '../engine/serviceEngine';
 import './InfoPanel.css';
@@ -15,34 +16,36 @@ function findPlayerName(matchState: MatchStateWithHistory, playerId: string): st
 }
 
 export function InfoPanel({ matchState }: InfoPanelProps) {
+  const { t } = useTranslation();
   const servingTeam = matchState.servingTeam === 'A' ? matchState.teamA : matchState.teamB;
   const serverName = findPlayerName(matchState, matchState.serverId);
   const receiverName = findPlayerName(matchState, matchState.receiverId);
   const serviceSide = getServerSide(servingTeam.score);
+  const serviceSideLabel = serviceSide === 'right' ? t.infoPanel.right : t.infoPanel.left;
 
   return (
     <div className="info-panel">
       <div className="info-grid">
         <div className="info-item">
-          <span className="info-label">Server</span>
+          <span className="info-label">{t.infoPanel.server}</span>
           <span className="info-value">
             <span className="emoji">🏸</span> {serverName}
           </span>
         </div>
         <div className="info-item">
-          <span className="info-label">Receiver</span>
+          <span className="info-label">{t.infoPanel.receiver}</span>
           <span className="info-value">
             <span className="emoji">🎯</span> {receiverName}
           </span>
         </div>
         <div className="info-item">
-          <span className="info-label">Service Side</span>
+          <span className="info-label">{t.infoPanel.serviceSide}</span>
           <span className="info-value">
-            {serviceSide === 'right' ? '➡️' : '⬅️'} {serviceSide.charAt(0).toUpperCase() + serviceSide.slice(1)}
+            {serviceSide === 'right' ? '➡️' : '⬅️'} {serviceSideLabel}
           </span>
         </div>
         <div className="info-item">
-          <span className="info-label">Rally</span>
+          <span className="info-label">{t.infoPanel.rally}</span>
           <span className="info-value">
             #{matchState.rallyCount}
           </span>

@@ -1,7 +1,7 @@
 {
-  "name": "Badminton Serve Tracker",
-  "short_name": "Serve Tracker",
-  "description": "Track badminton doubles scores and service rotation automatically",
+  "name": "Theo dõi Giao cầu Cầu lông",
+  "short_name": "Theo dõi Giao cầu",
+  "description": "Ghi điểm và theo dõi luân chuyển giao cầu cầu lông đôi tự động",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f1729",

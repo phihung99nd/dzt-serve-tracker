@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useTranslation } from '../i18n';
 import type { CourtSide, MatchSetup } from '../types';
 import { useMatchStore } from '../store/matchStore';
 import './SetupScreen.css';
 
 export function SetupScreen() {
+  const { t } = useTranslation();
   const startMatch = useMatchStore((s) => s.startMatch);
 
   const [teamAName, setTeamAName] = useState('');
@@ -42,14 +44,14 @@ export function SetupScreen() {
     e.preventDefault();
     setError('');
 
-    if (!teamAName.trim() || !teamBName.trim() || !a1Name.trim() || !a2Name.trim() || !b1Name.trim() || !b2Name.trim()) {
-      setError('Please fill in all fields.');
+    if (!a1Name.trim() || !a2Name.trim() || !b1Name.trim() || !b2Name.trim()) {
+      setError(t.setup.errorFillPlayers);
       return;
     }
 
     const setup: MatchSetup = {
-      teamAName: teamAName.trim(),
-      teamBName: teamBName.trim(),
+      teamAName: teamAName.trim() || t.setup.teamA,
+      teamBName: teamBName.trim() || t.setup.teamB,
       teamAPlayer1Name: a1Name.trim(),
       teamAPlayer2Name: a2Name.trim(),
       teamBPlayer1Name: b1Name.trim(),
@@ -67,42 +69,41 @@ export function SetupScreen() {
     <div className="setup-screen">
       <form className="setup-card card" onSubmit={handleSubmit}>
         <div className="setup-header">
-          <h2>New Doubles Match</h2>
-          <p>Set up your teams and starting positions</p>
+          <h2>{t.setup.title}</h2>
+          <p>{t.setup.subtitle}</p>
         </div>
 
         <div className="setup-form">
-          {/* Team A */}
           <div className="team-section team-a">
             <div className="team-section-title">
               <div className="team-badge team-a">A</div>
-              <h3>Team A</h3>
+              <h3>{t.setup.teamA}</h3>
             </div>
             <div className="form-group">
-              <label className="form-label" htmlFor="teamAName">Team Name</label>
+              <label className="form-label" htmlFor="teamAName">{t.setup.teamNameOptional}</label>
               <input
                 id="teamAName"
                 className="form-input"
                 type="text"
-                placeholder="e.g. Eagles"
+                placeholder={t.setup.teamA}
                 value={teamAName}
                 onChange={(e) => setTeamAName(e.target.value)}
               />
             </div>
             <div className="player-row">
               <div className="form-group">
-                <label className="form-label" htmlFor="a1Name">Player 1</label>
+                <label className="form-label" htmlFor="a1Name">{t.setup.player1}</label>
                 <input
                   id="a1Name"
                   className="form-input"
                   type="text"
-                  placeholder="Player name"
+                  placeholder={t.setup.playerNamePlaceholder}
                   value={a1Name}
                   onChange={(e) => setA1Name(e.target.value)}
                 />
               </div>
               <div className="form-group">
-                <label className="form-label">Position</label>
+                <label className="form-label">{t.setup.position}</label>
                 <div className="position-toggle">
                   <button type="button" className={`position-btn ${a1Pos === 'left' ? 'active' : ''}`} onClick={() => handleA1PosChange('left')}>L</button>
                   <button type="button" className={`position-btn ${a1Pos === 'right' ? 'active' : ''}`} onClick={() => handleA1PosChange('right')}>R</button>
@@ -111,18 +112,18 @@ export function SetupScreen() {
             </div>
             <div className="player-row">
               <div className="form-group">
-                <label className="form-label" htmlFor="a2Name">Player 2</label>
+                <label className="form-label" htmlFor="a2Name">{t.setup.player2}</label>
                 <input
                   id="a2Name"
                   className="form-input"
                   type="text"
-                  placeholder="Player name"
+                  placeholder={t.setup.playerNamePlaceholder}
                   value={a2Name}
                   onChange={(e) => setA2Name(e.target.value)}
                 />
               </div>
               <div className="form-group">
-                <label className="form-label">Position</label>
+                <label className="form-label">{t.setup.position}</label>
                 <div className="position-toggle">
                   <button type="button" className={`position-btn ${a2Pos === 'left' ? 'active' : ''}`} onClick={() => handleA2PosChange('left')}>L</button>
                   <button type="button" className={`position-btn ${a2Pos === 'right' ? 'active' : ''}`} onClick={() => handleA2PosChange('right')}>R</button>
@@ -131,37 +132,36 @@ export function SetupScreen() {
             </div>
           </div>
 
-          {/* Team B */}
           <div className="team-section team-b">
             <div className="team-section-title">
               <div className="team-badge team-b">B</div>
-              <h3>Team B</h3>
+              <h3>{t.setup.teamB}</h3>
             </div>
             <div className="form-group">
-              <label className="form-label" htmlFor="teamBName">Team Name</label>
+              <label className="form-label" htmlFor="teamBName">{t.setup.teamNameOptional}</label>
               <input
                 id="teamBName"
                 className="form-input"
                 type="text"
-                placeholder="e.g. Hawks"
+                placeholder={t.setup.teamB}
                 value={teamBName}
                 onChange={(e) => setTeamBName(e.target.value)}
               />
             </div>
             <div className="player-row">
               <div className="form-group">
-                <label className="form-label" htmlFor="b1Name">Player 1</label>
+                <label className="form-label" htmlFor="b1Name">{t.setup.player1}</label>
                 <input
                   id="b1Name"
                   className="form-input"
                   type="text"
-                  placeholder="Player name"
+                  placeholder={t.setup.playerNamePlaceholder}
                   value={b1Name}
                   onChange={(e) => setB1Name(e.target.value)}
                 />
               </div>
               <div className="form-group">
-                <label className="form-label">Position</label>
+                <label className="form-label">{t.setup.position}</label>
                 <div className="position-toggle">
                   <button type="button" className={`position-btn ${b1Pos === 'left' ? 'active' : ''}`} onClick={() => handleB1PosChange('left')}>L</button>
                   <button type="button" className={`position-btn ${b1Pos === 'right' ? 'active' : ''}`} onClick={() => handleB1PosChange('right')}>R</button>
@@ -170,18 +170,18 @@ export function SetupScreen() {
             </div>
             <div className="player-row">
               <div className="form-group">
-                <label className="form-label" htmlFor="b2Name">Player 2</label>
+                <label className="form-label" htmlFor="b2Name">{t.setup.player2}</label>
                 <input
                   id="b2Name"
                   className="form-input"
                   type="text"
-                  placeholder="Player name"
+                  placeholder={t.setup.playerNamePlaceholder}
                   value={b2Name}
                   onChange={(e) => setB2Name(e.target.value)}
                 />
               </div>
               <div className="form-group">
-                <label className="form-label">Position</label>
+                <label className="form-label">{t.setup.position}</label>
                 <div className="position-toggle">
                   <button type="button" className={`position-btn ${b2Pos === 'left' ? 'active' : ''}`} onClick={() => handleB2PosChange('left')}>L</button>
                   <button type="button" className={`position-btn ${b2Pos === 'right' ? 'active' : ''}`} onClick={() => handleB2PosChange('right')}>R</button>
@@ -193,7 +193,7 @@ export function SetupScreen() {
           {error && <p className="form-error">{error}</p>}
 
           <button type="submit" className="start-button">
-            🏸 Start Match
+            🏸 {t.setup.startMatch}
           </button>
         </div>
       </form>

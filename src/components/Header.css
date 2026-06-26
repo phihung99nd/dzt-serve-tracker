@@ -39,6 +39,7 @@
   gap: 8px;
 }
 
+.language-toggle,
 .theme-toggle {
   width: 40px;
   height: 40px;
@@ -46,7 +47,6 @@
   border: 1px solid var(--border-color);
   background: var(--bg-secondary);
   color: var(--text-primary);
-  font-size: 1.2rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -54,11 +54,23 @@
   transition: all var(--transition-fast);
 }
 
+.language-toggle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.theme-toggle {
+  font-size: 1.2rem;
+}
+
+.language-toggle:hover,
 .theme-toggle:hover {
   background: var(--bg-card);
   transform: scale(1.05);
 }
 
+.language-toggle:active,
 .theme-toggle:active {
   transform: scale(0.95);
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from '../i18n';
 import type { MatchStateWithHistory } from '../types';
 import './Scoreboard.css';
 
@@ -7,6 +8,7 @@ interface ScoreboardProps {
 }
 
 export function Scoreboard({ matchState }: ScoreboardProps) {
+  const { t } = useTranslation();
   const { teamA, teamB, servingTeam, gameOver, winner } = matchState;
   const [bumpA, setBumpA] = useState(false);
   const [bumpB, setBumpB] = useState(false);
@@ -32,7 +34,7 @@ export function Scoreboard({ matchState }: ScoreboardProps) {
           <div className="score-team-name">
             {teamA.name}
             {servingTeam === 'A' && !gameOver && (
-              <span className="serving-badge">🏸 Serving</span>
+              <span className="serving-badge">🏸 {t.scoreboard.serving}</span>
             )}
           </div>
           <div className={`score-value team-a ${bumpA ? 'bumping' : ''}`}>
@@ -43,7 +45,7 @@ export function Scoreboard({ matchState }: ScoreboardProps) {
         {/* Separator */}
         <div className="score-separator">
           <span className="score-separator-dash">–</span>
-          <span className="score-separator-label">Score</span>
+          <span className="score-separator-label">{t.scoreboard.score}</span>
         </div>
 
         {/* Team B */}
@@ -51,7 +53,7 @@ export function Scoreboard({ matchState }: ScoreboardProps) {
           <div className="score-team-name">
             {teamB.name}
             {servingTeam === 'B' && !gameOver && (
-              <span className="serving-badge">🏸 Serving</span>
+              <span className="serving-badge">🏸 {t.scoreboard.serving}</span>
             )}
           </div>
           <div className={`score-value team-b ${bumpB ? 'bumping' : ''}`}>
@@ -62,8 +64,8 @@ export function Scoreboard({ matchState }: ScoreboardProps) {
 
       {gameOver && winner && (
         <div className="winner-banner animate-scale-in">
-          <h3>🏆 {winner === 'A' ? teamA.name : teamB.name} Wins!</h3>
-          <p>Final Score: {teamA.score} – {teamB.score}</p>
+          <h3>🏆 {winner === 'A' ? teamA.name : teamB.name} {t.scoreboard.wins}</h3>
+          <p>{t.scoreboard.finalScore}: {teamA.score} – {teamB.score}</p>
         </div>
       )}
     </div>

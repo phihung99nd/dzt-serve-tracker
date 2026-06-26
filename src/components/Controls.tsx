@@ -1,3 +1,4 @@
+import { useTranslation } from '../i18n';
 import type { MatchStateWithHistory } from '../types';
 import { useMatchStore } from '../store/matchStore';
 import './Controls.css';
@@ -7,6 +8,7 @@ interface ControlsProps {
 }
 
 export function Controls({ matchState }: ControlsProps) {
+  const { t } = useTranslation();
   const scorePointForTeam = useMatchStore((s) => s.scorePointForTeam);
   const undo = useMatchStore((s) => s.undo);
   const resetMatch = useMatchStore((s) => s.resetMatch);
@@ -27,7 +29,7 @@ export function Controls({ matchState }: ControlsProps) {
             id="score-team-a"
           >
             <span className="score-btn-label">{teamA.name}</span>
-            <span className="score-btn-value">+1 Point</span>
+            <span className="score-btn-value">{t.controls.point}</span>
           </button>
           <button
             className="score-btn score-btn-b"
@@ -36,7 +38,7 @@ export function Controls({ matchState }: ControlsProps) {
             id="score-team-b"
           >
             <span className="score-btn-label">{teamB.name}</span>
-            <span className="score-btn-value">+1 Point</span>
+            <span className="score-btn-value">{t.controls.point}</span>
           </button>
         </div>
 
@@ -48,7 +50,7 @@ export function Controls({ matchState }: ControlsProps) {
             disabled={!canUndo}
             id="undo-btn"
           >
-            ↩️ Undo
+            ↩️ {t.controls.undo}
           </button>
           <button
             className="action-btn danger"
@@ -56,14 +58,14 @@ export function Controls({ matchState }: ControlsProps) {
             disabled={!canUndo}
             id="reset-btn"
           >
-            🔄 Reset
+            🔄 {t.controls.reset}
           </button>
           <button
             className="action-btn"
             onClick={newMatch}
             id="new-match-btn"
           >
-            ✨ New Match
+            ✨ {t.controls.newMatch}
           </button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from '../i18n';
 import type { MatchStateWithHistory, TeamState } from '../types';
 import './CourtView.css';
 
@@ -9,10 +10,14 @@ function PlayerBadge({
   name,
   isServer,
   isReceiver,
+  serverLabel,
+  receiverLabel,
 }: {
   name: string;
   isServer: boolean;
   isReceiver: boolean;
+  serverLabel: string;
+  receiverLabel: string;
 }) {
   const classes = [
     'player-badge',
@@ -25,8 +30,8 @@ function PlayerBadge({
   return (
     <div className={classes}>
       <span className="player-name">{name}</span>
-      {isServer && <span className="player-role server">🏸 Server</span>}
-      {isReceiver && <span className="player-role receiver">Receiver</span>}
+      {isServer && <span className="player-role server">🏸 {serverLabel}</span>}
+      {isReceiver && <span className="player-role receiver">{receiverLabel}</span>}
     </div>
   );
 }
@@ -37,6 +42,7 @@ function getPlayersOnSide(team: TeamState, side: 'left' | 'right') {
 }
 
 export function CourtView({ matchState }: CourtViewProps) {
+  const { t } = useTranslation();
   const { teamA, teamB, serverId, receiverId } = matchState;
 
   const aLeft = getPlayersOnSide(teamA, 'left');
@@ -44,10 +50,14 @@ export function CourtView({ matchState }: CourtViewProps) {
   const bLeft = getPlayersOnSide(teamB, 'left');
   const bRight = getPlayersOnSide(teamB, 'right');
 
+  const badgeProps = {
+    serverLabel: t.court.server,
+    receiverLabel: t.court.receiver,
+  };
+
   return (
     <div className="court-container">
       <div className="court">
-        {/* Team A half (top) — mirrored: A faces down, so A's right is viewer's left */}
         <span className="court-team-label court-team-label-top">{teamA.name}</span>
         <div className="court-half court-half-top">
           <div className="court-cell">
@@ -55,6 +65,7 @@ export function CourtView({ matchState }: CourtViewProps) {
               name={aRight.name}
               isServer={aRight.id === serverId}
               isReceiver={aRight.id === receiverId}
+              {...badgeProps}
             />
           </div>
           <div className="court-cell">
@@ -62,22 +73,22 @@ export function CourtView({ matchState }: CourtViewProps) {
               name={aLeft.name}
               isServer={aLeft.id === serverId}
               isReceiver={aLeft.id === receiverId}
+              {...badgeProps}
             />
           </div>
         </div>
 
-        {/* Net */}
         <div className="court-net">
-          <span className="court-net-label">NET</span>
+          <span className="court-net-label">{t.court.net}</span>
         </div>
 
-        {/* Team B half (bottom) — B faces up, so B's right is viewer's right */}
         <div className="court-half court-half-bottom">
           <div className="court-cell">
             <PlayerBadge
               name={bLeft.name}
               isServer={bLeft.id === serverId}
               isReceiver={bLeft.id === receiverId}
+              {...badgeProps}
             />
           </div>
           <div className="court-cell">
@@ -85,6 +96,7 @@ export function CourtView({ matchState }: CourtViewProps) {
               name={bRight.name}
               isServer={bRight.id === serverId}
               isReceiver={bRight.id === receiverId}
+              {...badgeProps}
             />
           </div>
         </div>
@@ -92,8 +104,8 @@ export function CourtView({ matchState }: CourtViewProps) {
       </div>
 
       <div className="court-side-labels">
-        <span className="court-side-label">A's Right / B's Left</span>
-        <span className="court-side-label">A's Left / B's Right</span>
+        <span className="court-side-label">{t.court.aRightBLeft}</span>
+        <span className="court-side-label">{t.court.aLeftBRight}</span>
       </div>
     </div>
   );
